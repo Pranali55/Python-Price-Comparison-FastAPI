@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price Comparison</title><link rel="stylesheet" href="/static/css/style.css"></head>
+<body><header><div><span class="eyebrow">PYTHON • FASTAPI • POSTGRESQL</span><h1>Price Comparison</h1><p>Track product prices and find the best recorded offer.</p></div><button id="demoBtn" class="secondary">Load demo comparison</button></header>
+<main><section class="panel"><h2>Add a product source</h2><p>Enter a product label and a public product-page URL from a site that permits automated access.</p>
+<form id="addForm"><label>Product name<input id="productName" minlength="2" maxlength="300" placeholder="e.g. Wireless Headphones" required></label><label>Product page URL<input id="productUrl" type="url" placeholder="https://store.example/product" required></label><button type="submit">Fetch and compare</button></form><div id="status" role="status"></div></section>
+<section><div class="section-title"><div><h2>Tracked products</h2><p>Lowest recorded offer appears first.</p></div><button id="refreshAll" class="secondary">Refresh page</button></div><div id="products" class="products">
+{% for p in products %}<article class="product-card"><div class="product-head"><div><h3>{{ p.name }}</h3><span>{{ p.offers_count }} offers recorded</span></div><strong>{% if p.best_price is not none %}{{ p.currency }} {{ "%.2f"|format(p.best_price) }}{% else %}No price{% endif %}</strong></div>
+{% for o in p.offers %}<div class="offer"><span>{{ o.source_domain }}</span><span>{{ o.currency }} {{ "%.2f"|format(o.price) }}</span><a href="{{ o.source_url }}" target="_blank" rel="noopener noreferrer">Visit store</a></div>{% endfor %}</article>{% else %}<div class="empty">No products yet. Load demo data or add a product source.</div>{% endfor %}</div></section>
+<footer>Only scrape websites that allow it. Respect robots.txt, terms of service, rate limits and applicable laws. This demo does not bypass access controls.</footer></main>
+<script src="/static/js/app.js"></script></body></html>
